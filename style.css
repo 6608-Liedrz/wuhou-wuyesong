@@ -1,0 +1,74 @@
+:root{
+  --paper:#f1ede7; --ink:#3a3631; --soft:#8a8178; --green:#9bb59a;
+  --measure:34rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--paper);
+  font-family:"LXGW WenKai TC","DFKai-SB","BiauKai","標楷體","Kaiti TC","Noto Serif TC","PMingLiU",serif;
+  font-size:clamp(17px,2.2vw,19px); line-height:2.05; letter-spacing:.04em;
+  -webkit-text-size-adjust:100%;
+}
+/* 紙張顆粒 */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .33  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+main,header,footer{position:relative; z-index:1}
+
+.progress{position:fixed; top:0; left:0; right:0; height:3px; z-index:5}
+.progress span{display:block; height:100%; width:0; background:var(--green)}
+
+.cover{min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem 1.25rem}
+.cover h1{font-weight:400; font-size:clamp(2.1rem,8vw,3.4rem); letter-spacing:.25em; margin:0 0 .6rem; padding-left:.25em}
+.cover .place{color:var(--soft); margin:0; font-size:.95em}
+.cover .hint{position:absolute; bottom:2.2rem; color:var(--soft); font-size:.85em; margin:0; animation:float 2.4s ease-in-out infinite}
+.cover .hint::after{content:""; display:block; width:1px; height:2.2rem; background:var(--soft); margin:.5rem auto 0}
+@keyframes float{50%{transform:translateY(6px)}}
+
+main{padding:0 1.25rem}
+.page{margin:0 auto 7rem; max-width:52rem}
+.page figure{margin:0 auto 2.2rem}
+.frame{position:relative; width:100%; aspect-ratio:4/3; border-radius:4px; overflow:hidden}
+.frame img{display:block; width:100%; height:100%; object-fit:contain}
+/* 圖片尚未放入時的佔位框 */
+.frame.missing{background:rgba(155,181,154,.12); border:1.5px dashed rgba(138,129,120,.45)}
+.frame.missing img{display:none}
+.frame.missing::after{
+  content:"第 " attr(data-page) " 頁插圖"; position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center; color:var(--soft); font-size:.95em;
+}
+.frame.loaded{aspect-ratio:auto}
+.frame.loaded img{height:auto}
+
+/* 第 12 頁海拔牌旁的 886：用 --badge-x / --badge-y 調位置 */
+.badge{
+  position:absolute; left:var(--badge-x,50%); top:var(--badge-y,62%); transform:translate(-50%,-50%);
+  font-size:clamp(.95rem,3.2vw,1.35rem); letter-spacing:.12em; color:var(--ink);
+  background:rgba(241,237,231,.85); padding:.05em .45em; border-radius:3px;
+}
+.frame.missing .badge{display:none}
+
+.text,.interlude,.ending{max-width:var(--measure); margin:0 auto}
+.text p,.interlude p,.ending p{margin:0 0 1.6em}
+.interlude{margin-bottom:7rem; padding-top:2rem; border-top:1px solid rgba(138,129,120,.25)}
+.ending{margin:0 auto 6rem}
+.ending .last{margin-top:3.5rem; font-size:1.3em; text-align:center; line-height:2.2}
+
+footer{text-align:center; color:var(--soft); font-size:.8em; padding:2rem 1.25rem 3rem}
+
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s ease}
+.reveal.in{opacity:1; transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+  .cover .hint{animation:none}
+}
+
+/* 886 寫在海拔牌下半的空白處，大小跟著圖縮放 */
+.frame{container-type:inline-size}
+#p12 .badge{--badge-x:46.6%; --badge-y:85.6%; background:none; padding:0; font-size:2.5cqw; letter-spacing:.08em; transform:translate(-50%,-50%) rotate(-3deg)}
+/* 圖的紙色和網頁底色融在一起 */
+.frame img{mix-blend-mode:multiply}

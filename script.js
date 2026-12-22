@@ -63,7 +63,7 @@
   const nextDay = () => chapters[4] ? chapters[4].at : 1;
   function bridge(time) {
     cx.clearRect(0, 0, cw, ch);
-    const m = MARGIN() * cw, L = m, R = cw - m, span = R - L, top = ch * .1, base = ch * .6;
+    const m = MARGIN() * cw, L = m, R = cw - m, span = R - L, top = ch * .1, base = ch * .55;
     const me = cw - toBar(p) * cw, sagMax = ch * .07;
     const u = x => (x - L) / span;
     const sway = x => calm ? 0 : Math.sin(u(x) * 9 + time / 260) * wob * Math.sin(Math.PI * clamp(u(x)));
@@ -72,7 +72,7 @@
       const s = clamp(u(x)), w = clamp(u(me), .02, .98), f = s < w ? s / w : (1 - s) / (1 - w);
       return base + sagMax * .35 * Math.sin(Math.PI * s) + sagMax * Math.sin(Math.PI / 2 * f) * Math.sin(Math.PI * w) + sway(x);
     };
-    const cable = x => { const s = u(x) * 2 - 1; return mix(ch * .5, top, s * s) + sway(x) * .6 + (deck(x) - base) * .35; };
+    const cable = x => { const s = u(x) * 2 - 1; return mix(ch * .45, top, s * s) + sway(x) * .6 + (deck(x) - base) * .35; };
     const curve = (f, a, b) => { cx.beginPath(); for (let x = a; x <= b; x += 6) x === a ? cx.moveTo(x, f(x)) : cx.lineTo(x, f(x)); cx.lineTo(b, f(b)); cx.stroke(); };
     cx.lineCap = 'round';
     // 還沒鋪到的地方只有繩索
@@ -89,16 +89,16 @@
       cx.fillRect(x + .8, y - 1.5, pw - 1.6, 5);
     }
     // 磚瓦順著繩索從對岸滑過來
-    if (front > L + 30) for (let n = 0; n < 3; n++) {
-      const q = ((p * 14 + n / 3) % 1), x = mix(L + 8, front - 12, q), y = deck(x);
+    if (front > L + 30) for (let n = 0, m = Math.min(3, Math.ceil((front - L) / 70)); n < m; n++) {
+      const q = ((p * 14 + n / m) % 1), x = mix(L + 8, front - 12, q), y = deck(x);
       cx.globalAlpha = Math.sin(Math.PI * clamp(q * 1.02)) ** .5 || 0;
-      cx.strokeStyle = '#6d665c'; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x, y + 6); cx.stroke();
-      cx.fillStyle = '#b8452c'; cx.fillRect(x - 6, y + 6, 12, 7); cx.globalAlpha = 1;
+      cx.strokeStyle = '#6d665c'; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x, y + 3); cx.stroke();
+      cx.fillStyle = '#b8452c'; cx.fillRect(x - 6, y + 3, 12, 6); cx.globalAlpha = 1;
     }
     // 兩岸的石塔
     for (const x of [L, R]) {
       cx.fillStyle = '#a7a294'; cx.strokeStyle = '#5d574d'; cx.lineWidth = 1.2;
-      const w = clamp(cw * .012, 9, 15), b = ch * .74;
+      const w = clamp(cw * .012, 9, 15), b = ch * .69;
       cx.beginPath(); cx.moveTo(x - w * .7, top - 3); cx.lineTo(x + w * .7, top - 3); cx.lineTo(x + w, b); cx.lineTo(x - w, b); cx.closePath(); cx.fill(); cx.stroke();
       for (let n = 1; n < 5; n++) { const y = mix(top, b, n / 5); cx.globalAlpha = .4; cx.beginPath(); cx.moveTo(x - w * .8, y); cx.lineTo(x + w * .8, y); cx.stroke(); cx.globalAlpha = 1; }
     }

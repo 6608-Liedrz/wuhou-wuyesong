@@ -146,7 +146,7 @@
   const lift = () => { if (sx === null) return; sx = null; (function g() { if (Math.abs(glide) < .6 || sx !== null) return; scrollBy({ top: glide, behavior: 'instant' }); glide *= .94; requestAnimationFrame(g); })(); };
   track.addEventListener('pointerup', lift); track.addEventListener('pointercancel', () => { sx = null; });
 
-  function setCalm(v) { calm = v; root.classList.toggle('calm', v); still.setAttribute('aria-pressed', v); still.textContent = v ? '讓畫面動起來' : '讓畫面靜止'; kick(); }
+  function setCalm(v) { calm = v; root.classList.toggle('calm', v); still.title = v ? '讓畫面動起來' : '讓畫面靜止'; still.setAttribute('aria-label', still.title); kick(); }
   still.addEventListener('click', () => setCalm(!calm));
 
   /* 文字進到畫面才寫出來；插圖只在看得見時動 */

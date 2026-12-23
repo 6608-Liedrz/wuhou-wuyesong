@@ -44,7 +44,10 @@ a{color:inherit}
   padding:var(--top) calc(var(--fs)*2.6) 0;font-size:var(--fs);line-height:2.05;letter-spacing:.04em;text-align:start}
 .t+.t{padding-right:calc(var(--fs)*.2)}
 .t::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--line);opacity:.85}
-.l{display:block;max-height:var(--th)}
+.l{display:block;max-height:calc(var(--th) - 2.6em)}   /* 最長也離地平線兩個字以上 */
+.l>span{display:block}
+.l:has(.p)>span{padding-top:1em;text-indent:-1em}   /* 換行接續的句子低一格，看得出還是同一行詩 */
+.p{display:inline-block;text-indent:0;max-height:100%}
 .n{text-combine-upright:all;letter-spacing:0}
 .u{text-orientation:upright}
 .over{margin-right:calc(var(--pull)*-1*var(--k));z-index:1}

@@ -27,6 +27,7 @@
     for (let n = 1; n < pos.length; n++) pos[n] = Math.max(pos[n], pos[n - 1] + half[n - 1] + half[n]);
     pos[0] = Math.max(half[0], pos[0]);
     for (let n = pos.length - 1, edge = W; n >= 0; n--) { pos[n] = Math.min(pos[n], edge - half[n]); edge = pos[n] - half[n]; }
+    chapters.forEach((c, n) => { c.x = pos[n]; });
     chapters.forEach((c, n) => c.a.parentNode.style.setProperty('--at', pos[n] + 'px'));
     const d = Math.min(2, devicePixelRatio || 1);
     cw = cv.clientWidth; ch = cv.clientHeight; cv.width = cw * d; cv.height = ch * d; cx.setTransform(d, 0, 0, d, 0, 0);
@@ -63,7 +64,7 @@
   const nextDay = () => chapters[4] ? chapters[4].at : 1;
   function bridge(time) {
     cx.clearRect(0, 0, cw, ch);
-    const m = MARGIN() * cw, L = m, R = cw - m, span = R - L, top = ch * .1, base = ch * .55;
+    const m = MARGIN() * cw, L = m, R = cw - m, span = R - L, top = ch * .14, base = ch * .74;
     const me = cw - toBar(p) * cw, sagMax = ch * .07;
     const u = x => (x - L) / span;
     const sway = x => calm ? 0 : Math.sin(u(x) * 9 + time / 260) * wob * Math.sin(Math.PI * clamp(u(x)));
@@ -72,7 +73,7 @@
       const s = clamp(u(x)), w = clamp(u(me), .02, .98), f = s < w ? s / w : (1 - s) / (1 - w);
       return base + sagMax * .35 * Math.sin(Math.PI * s) + sagMax * Math.sin(Math.PI / 2 * f) * Math.sin(Math.PI * w) + sway(x);
     };
-    const cable = x => { const s = u(x) * 2 - 1; return mix(ch * .45, top, s * s) + sway(x) * .6 + (deck(x) - base) * .35; };
+    const cable = x => { const s = u(x) * 2 - 1; return mix(ch * .6, top, s * s) + sway(x) * .6 + (deck(x) - base) * .35; };
     const curve = (f, a, b) => { cx.beginPath(); for (let x = a; x <= b; x += 6) x === a ? cx.moveTo(x, f(x)) : cx.lineTo(x, f(x)); cx.lineTo(b, f(b)); cx.stroke(); };
     cx.lineCap = 'round';
     // 還沒鋪到的地方只有繩索
@@ -98,14 +99,19 @@
     // 兩岸的石塔
     for (const x of [L, R]) {
       cx.fillStyle = '#a7a294'; cx.strokeStyle = '#5d574d'; cx.lineWidth = 1.2;
-      const w = clamp(cw * .012, 9, 15), b = ch * .69;
+      const w = clamp(cw * .012, 9, 15), b = ch * .93;
       cx.beginPath(); cx.moveTo(x - w * .7, top - 3); cx.lineTo(x + w * .7, top - 3); cx.lineTo(x + w, b); cx.lineTo(x - w, b); cx.closePath(); cx.fill(); cx.stroke();
       for (let n = 1; n < 5; n++) { const y = mix(top, b, n / 5); cx.globalAlpha = .4; cx.beginPath(); cx.moveTo(x - w * .8, y); cx.lineTo(x + w * .8, y); cx.stroke(); cx.globalAlpha = 1; }
     }
+    // 六個章節：走過的圓點染成吊橋的橘紅色
+    chapters.forEach(c => {
+      const x = cw - c.x; cx.beginPath(); cx.arc(x, deck(x) + 1, clamp(ch * .055, 4.5, 6), 0, 7);
+      cx.fillStyle = x > front ? '#c8502c' : '#f6efdc'; cx.strokeStyle = '#5d574d'; cx.lineWidth = 1.3; cx.fill(); cx.stroke();
+    });
     // 人
     const im = people[p < nextDay() - .01 ? 0 : 1];
     if (im.complete && im.naturalWidth) {
-      const h = ch * .47, w = h * im.naturalWidth / im.naturalHeight, bob = calm ? 0 : Math.abs(Math.sin(stride)) * Math.min(2.5, vel * .3);
+      const h = ch * .54, w = h * im.naturalWidth / im.naturalHeight, bob = calm ? 0 : Math.abs(Math.sin(stride)) * Math.min(2.5, vel * .3);
       cx.save(); cx.translate(me, deck(me) + 1 - bob); cx.rotate(calm ? 0 : Math.sin(stride) * Math.min(.03, vel * .003)); cx.drawImage(im, -w / 2, -h, w, h); cx.restore();
     }
   }
@@ -136,7 +142,9 @@
 
   // 拖橋上的人
   const toP = e => { const m = MARGIN() * 1.35; return clamp(((cw - e.clientX) / cw - m) / (1 - 2 * m)); };
-  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); go(toP(e) * max, true); });
+  const near = e => chapters.find(c => Math.abs(cw - c.x - e.clientX) < 20);   // 點到圓點就走到那一章
+  cv.addEventListener('pointerdown', e => { const c = near(e); cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); go((c ? c.at : toP(e)) * max, true); });
+  cv.addEventListener('pointermove', e => { const c = near(e); cv.title = c ? c.a.title : ''; cv.style.cursor = c ? 'pointer' : ''; });
   cv.addEventListener('pointermove', e => { if (cv.classList.contains('drag') && (e.buttons || e.pointerType === 'touch')) go(toP(e) * max, false); });
   ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => cv.classList.remove('drag')));
   // 手指橫滑長卷

@@ -2,17 +2,17 @@
    所有插圖共用一條地平線（--ground）和一個比例（--k），文字寫在留白裡。 */
 @font-face{font-family:Iansui;src:url(font/iansui.woff2) format("woff2");font-display:swap}
 
-@font-face{font-family:"Credit Serif";src:url(font/credit-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Page Serif";src:url(font/page-serif.woff2) format("woff2");font-weight:400 500;font-display:swap}
 
 :root{
   --ink:#2f2a25; --line:#7b756c; --cable:#c8502c; --paper:#fbedcb;
   --H:100vh;
-  --bar:clamp(96px,calc(var(--H)*.145),132px);
+  --bar:clamp(76px,calc(var(--H)*.12),112px);
   --k:min(calc((var(--H) - var(--bar))/760),.17vw);
   --ground:calc(var(--bar) + 104*var(--k));
   --top:clamp(44px,calc(var(--H)*.085),84px);
   --th:calc(var(--H) - var(--ground) - var(--top));
-  --fs:clamp(16px,calc(var(--th)/27.6),27px);
+  --fs:clamp(18px,calc(var(--th)/21.8),30px);
 }
 @supports(height:100svh){:root{--H:100svh}}
 /* 直向螢幕：圖縮到看得見全身，整條地平線往上抬 */
@@ -41,18 +41,19 @@ a{color:inherit}
 
 /* 文字：直書，每一句一行 */
 .t{writing-mode:vertical-rl;direction:ltr;position:relative;flex:none;height:calc(var(--H) - var(--ground));
-  padding:var(--top) calc(var(--fs)*2.6) 0;font-size:var(--fs);line-height:2.05;letter-spacing:.04em;text-align:start}
+  padding:var(--top) calc(var(--fs)*2.6) 0;font:500 var(--fs)/1.95 "Page Serif","Noto Serif TC","PMingLiU",serif;letter-spacing:.06em;text-align:start}
 .t+.t{padding-right:calc(var(--fs)*.2)}
 .t::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--line);opacity:.85}
-.l{display:block;max-height:calc(var(--th) - 2.6em)}   /* 最長也離地平線兩個字以上 */
+.l{display:block;max-height:calc(var(--th) - 1.6em)}   /* 最長也離地平線一個半字 */
 .l>span{display:block}
 .l:has(.p)>span{padding-top:1em;text-indent:-1em}   /* 換行接續的句子低一格，看得出還是同一行詩 */
 .p{display:inline-block;text-indent:0;max-height:100%}
-.n{text-combine-upright:all;letter-spacing:0}
+.n{display:inline-block;writing-mode:horizontal-tb;width:1em;line-height:1;letter-spacing:-.02em;font-size:1em;text-align:center;white-space:nowrap;text-indent:0}
+.n>b{display:inline-block;font-weight:inherit;font-size:.64em;margin:0 -1em;transform:translateY(.02em) scaleY(1.35)}
 .u{text-orientation:upright}
 .over{margin-right:calc(var(--pull)*-1*var(--k));z-index:1}
 .over::after{content:none}
-.t.last{font-size:calc(var(--fs)*1.75);line-height:1.8;padding-right:0;padding-left:calc(var(--fs)*1.2)}
+.t.last{font-family:Iansui,"BiauKai",serif;font-weight:400;font-size:calc(var(--fs)*1.75);line-height:1.8;padding-right:0;padding-left:calc(var(--fs)*1.2)}
 .js .l>span{display:block;clip-path:inset(-5% -10% 100% -10%)}
 .js .l.in>span{clip-path:inset(-5% -10% -5% -10%);transition:clip-path 1.3s cubic-bezier(.3,.1,.2,1)}
 
@@ -64,7 +65,7 @@ a{color:inherit}
 .title .place{font-size:max(15px,calc(var(--fs)*.82));letter-spacing:.12em;margin-right:.9em;margin-top:.4em}
 .cue{writing-mode:vertical-rl;direction:ltr;align-self:flex-end;margin-bottom:calc(var(--ground) + 1.2em);font-size:max(15px,calc(var(--fs)*.8));letter-spacing:.2em}
 #cover .cue{margin-right:calc(var(--fs)*-1)}
-.credit{align-self:flex-end;direction:ltr;writing-mode:vertical-rl;height:calc(var(--H) - var(--ground));margin-bottom:var(--ground);padding:var(--top) 1em 0 max(3vw,20px);font:400 14px/2.1 "Credit Serif","Noto Serif TC","PMingLiU",serif;letter-spacing:.08em}
+.credit{align-self:flex-end;direction:ltr;writing-mode:vertical-rl;height:calc(var(--H) - var(--ground));margin-bottom:var(--ground);padding:var(--top) 1em 0 max(3vw,20px);font:400 14px/2.1 "Page Serif","Noto Serif TC","PMingLiU",serif;letter-spacing:.08em}
 .credit span{display:inline-block}
 .credit a{display:inline-block;padding:4px 8px;text-underline-offset:6px;text-decoration-thickness:1px}
 
@@ -91,13 +92,9 @@ a{color:inherit}
 .bar{position:absolute;z-index:3;inset:auto 0 0;height:var(--bar);direction:ltr}
 .bar canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 .bar canvas.drag{cursor:grabbing}
-.bar ol{list-style:none}
-.bar li{position:absolute;bottom:0;transform:translateX(50%);right:var(--at,0)}
-.bar a{display:block;width:44px;height:44px;padding:13px 9px 5px;border-radius:50%}
-.bar svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transition:opacity .2s}
-.bar a:hover svg,.bar a[aria-current] svg{opacity:1}
-.bar a[aria-current] svg{stroke-width:2}
-.bar a:hover,.bar a[aria-current]{color:#75230a}
+.bar ol{list-style:none;pointer-events:none}
+.bar li{position:absolute;bottom:4px;transform:translateX(50%);right:var(--at,0)}
+.bar a{display:block;width:44px;height:calc(var(--bar)*.8);border-radius:8px}
 html:not(.js) .bar,html:not(.js) .still{display:none}
 .still{position:absolute;z-index:4;left:10px;top:8px;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:none;color:var(--ink);opacity:.6;cursor:pointer;transition:opacity .2s}
 .still:hover,.still:focus-visible{opacity:1}

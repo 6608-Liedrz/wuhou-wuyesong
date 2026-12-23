@@ -46,7 +46,7 @@ a{color:inherit}
 .t::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--line);opacity:.85}
 .l{display:block;max-height:calc(var(--th) - 1.6em)}   /* 最長也離地平線一個半字 */
 .l>span{display:block}
-.l:has(.p)>span{padding-top:1em;text-indent:-1em}   /* 換行接續的句子低一格，看得出還是同一行詩 */
+.gap{margin-right:1.95em}   /* 小段落之間空一行 */
 .p{display:inline-block;text-indent:0;max-height:100%}
 .n{display:inline-block;writing-mode:horizontal-tb;width:1em;line-height:1;letter-spacing:-.02em;font-size:1em;text-align:center;white-space:nowrap;text-indent:0}
 .n>b{display:inline-block;font-weight:inherit;font-size:.64em;margin:0 -1em;transform:translateY(.02em) scaleY(1.35)}
@@ -58,13 +58,15 @@ a{color:inherit}
 .js .l.in>span{clip-path:inset(-5% -10% -5% -10%);transition:clip-path 1.3s cubic-bezier(.3,.1,.2,1)}
 
 /* 封面 */
-.title{writing-mode:vertical-rl;direction:ltr;position:relative;height:calc(var(--H) - var(--ground));display:flex;flex-direction:column;
+.title{--h1:min(calc(var(--th)/6.4),17vw,104px);writing-mode:vertical-rl;direction:ltr;position:relative;height:calc(var(--H) - var(--ground));display:flex;flex-direction:column;
   padding:var(--top) max(6vw,28px) 0 calc(var(--fs)*1.2)}
 .title::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--line);opacity:.85}
-.title h1{font-weight:400;font-size:min(calc(var(--th)/6.4),17vw,104px);line-height:1.15;letter-spacing:.03em}
+.title h1{font-weight:400;font-size:var(--h1);line-height:1.15;letter-spacing:.03em}
 .title .place{font-size:max(15px,calc(var(--fs)*.82));letter-spacing:.12em;margin-right:.9em;margin-top:.4em}
-.cue{writing-mode:vertical-rl;direction:ltr;align-self:flex-end;margin-bottom:calc(var(--ground) + 1.2em);font-size:max(15px,calc(var(--fs)*.8));letter-spacing:.2em}
-#cover .cue{margin-right:calc(var(--fs)*-1)}
+.title .place a{text-decoration-thickness:1px;text-underline-offset:.35em;text-decoration-color:var(--line)}
+.title .place a:hover{color:#75230a;text-decoration-color:currentColor}
+/* 捲動提示橫躺在地平線上，樹的右邊 */
+.cue{position:absolute;z-index:1;bottom:.55em;right:calc(max(6vw,28px) + var(--h1)*1.15 + 10px);writing-mode:horizontal-tb;white-space:nowrap;font-size:max(15px,calc(var(--fs)*.72));letter-spacing:.14em}
 .credit{align-self:flex-end;direction:ltr;writing-mode:vertical-rl;height:calc(var(--H) - var(--ground));margin-bottom:var(--ground);padding:var(--top) 1em 0 max(3vw,20px);font:400 14px/2.1 "Page Serif","Noto Serif TC","PMingLiU",serif;letter-spacing:.08em}
 .credit span{display:inline-block}
 .credit a{display:inline-block;padding:4px 8px;text-underline-offset:6px;text-decoration-thickness:1px}

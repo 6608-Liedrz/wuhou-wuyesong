@@ -76,18 +76,30 @@ a{color:inherit}
 
 /* 捲動提示：一陣從右往左的風，經過樹幹 */
 .wind{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.wind text{fill:#4d463d;font-size:26px;letter-spacing:.12em}
-.air{stroke:#8d8678;stroke-width:1.9}
-.needle{stroke:#6f8f62;stroke-width:2.2}
-.pine.in .air path{stroke-dasharray:1 1;animation:gust 7s ease-in-out infinite}
-.pine.in .air path:nth-child(2){animation-delay:.5s}
-.pine.in .air path:nth-child(3){animation-delay:1.300s}
-.pine.in .air path:nth-child(4){animation-delay:1.600s}
-.pine.in .needle path{animation:drift 7s ease-in-out infinite}
-.pine.in .needle path:nth-child(2){animation-delay:1.300s}
-.pine.in .needle path:nth-child(3){animation-delay:1.700s}
-@keyframes gust{0%{stroke-dashoffset:1;opacity:0}6%{opacity:1}30%,72%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes drift{0%{transform:translate(26px,-6px);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translate(-34px,8px);opacity:0}}
+.wind text{fill:#4d463d;font-size:21px;letter-spacing:.12em}
+.air path{stroke:url(#wr);stroke-width:1.7}
+.air path:nth-child(n+4){stroke:url(#wl)}
+.air path:nth-child(3n){stroke-width:1.2;opacity:.75}
+.needle{stroke:#6f8f62;stroke-width:2}
+/* 風是一段一段流過去的：頭先到、尾巴跟上，右邊吹完才輪到樹的左邊。每條快慢略有不同 */
+:root:not(.calm) .pine.in .air path{stroke-dasharray:var(--len,.7) 3;stroke-dashoffset:var(--len,.7);animation:gust 8s var(--at,0s) cubic-bezier(.37,.12,.45,.95) infinite backwards}
+.air path:nth-child(2){--at:.55s;--len:.85}
+.air path:nth-child(3){--at:1.250s;--len:.6}
+.air path:nth-child(4){--at:1.700s;--len:.8}
+.air path:nth-child(5){--at:1.350s;--len:.6}
+.air path:nth-child(6){--at:2.200s;--len:.65}
+@keyframes gust{0%{stroke-dashoffset:var(--len,.7)}62%,100%{stroke-dashoffset:-1.02}}
+/* 松針乘著同一陣風，翻著身飄過樹前 */
+:root:not(.calm) .pine.in .needle g{transform:none;offset-path:path("M770 380C700 388 650 432 580 424S470 408 400 446S300 500 240 478S150 500 96 540");offset-rotate:0deg;animation:ride 8s .5s cubic-bezier(.35,.2,.6,.85) infinite backwards}
+:root:not(.calm) .pine.in .needle g:nth-child(2){offset-path:path("M720 400C660 436 600 404 540 432S420 520 350 482S250 440 190 486S110 540 60 528");animation-duration:11s;animation-delay:2.400s}
+:root:not(.calm) .pine.in .needle g:nth-child(3){offset-path:path("M430 372C400 420 350 412 320 450S250 520 200 500S120 520 90 545");animation-duration:9.500s;animation-delay:4.200s}
+:root:not(.calm) .pine.in .needle path{animation:tumble 3.700s ease-in-out infinite alternate}
+@keyframes ride{0%{offset-distance:0%;opacity:0}14%{opacity:.95}78%{opacity:.95}100%{offset-distance:100%;opacity:0}}
+@keyframes tumble{from{transform:rotate(-28deg) scaleY(1)}to{transform:rotate(38deg) scaleY(.55)}}
+/* 字浮在風上，幅度很小 */
+:root:not(.calm) .pine.in .wind text{animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(1.5px,0) rotate(0)}30%{transform:translate(-3px,-1.6px) rotate(-.25deg)}65%{transform:translate(-1px,1.4px) rotate(.2deg)}}
+.wind text{transform-origin:630px 484px}
 .credit{align-self:flex-end;direction:ltr;writing-mode:vertical-rl;height:calc(var(--H) - var(--ground));margin-bottom:var(--ground);padding:var(--top) 1em 0 max(3vw,20px);font:400 14px/2.1 "Page Serif","Noto Serif TC","PMingLiU",serif;letter-spacing:.08em}
 .credit span{display:inline-block}
 .credit a{display:inline-block;padding:4px 8px;text-underline-offset:6px;text-decoration-thickness:1px}
@@ -125,8 +137,7 @@ html:not(.js) .bar,html:not(.js) .still{display:none}
 .still .play,.calm .still .pause{display:none}
 .calm .still .play{display:inline}
 
-.calm .f img,.calm .fall i,.calm .wind path{animation:none!important;transition:none!important}
+.calm .f img,.calm .fall i{animation:none!important;transition:none!important}
 .calm .l>span,.calm .valley img{clip-path:none!important;transition:none!important}
 .calm .fall{display:none}
-.calm .air path{stroke-dasharray:none!important}
 @media print{.bar,.still{display:none}}

@@ -1,6 +1,8 @@
 # 午後的五葉松
 
-一張往左展開的長卷繪本。純靜態網頁，沒有建置步驟。
+**[開啟網頁：https://6608-liedrz.github.io/wuhou-wuyesong/](https://6608-liedrz.github.io/wuhou-wuyesong/)**
+
+台中谷關兩天一夜。一張往左展開的長卷繪本。純靜態網頁，沒有建置步驟。
 
 - `index.html`：全文與場景。每個 `<section>` 是一景，`data-paper` 是那一景的紙色，`data-sun` 是太陽的透明度與位置。
 - `style.css`：所有插圖共用一條地平線（`--ground`）和一個比例（`--k`）；圖上的 `--g` 是圖中地平線離底邊的距離，`--s` 是該圖的縮放。
